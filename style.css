@@ -1217,3 +1217,15 @@ body { overflow-x: hidden; }
 .career-panel .btn:disabled,.career-job-card button:disabled{opacity:.6;cursor:not-allowed}
 @media(max-width:900px){.career-layout,.career-job-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.career-panel,.career-results,.career-job-card{padding:20px}.career-actions .btn{width:100%}}
+
+/* Real onboarding progress, no CV requirement. */
+.onboarding-panel{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:24px}
+.onboarding-panel h2{font-size:clamp(1.4rem,2.5vw,2rem);margin:4px 0 8px}
+.onboarding-panel .dashboard-panel-header{align-items:center;gap:12px}
+.onboarding-panel #onboarding-progress{white-space:nowrap;color:var(--navy)}
+.onboarding-steps{padding:0;margin:18px 0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.onboarding-steps li{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--navy)}
+.onboarding-steps li>span:first-child{font-weight:800;font-size:1.2rem}
+.onboarding-steps a{color:var(--navy);font-weight:700;text-underline-offset:3px}
+.onboarding-done{opacity:.78}
+@media(max-width:640px){.onboarding-panel{padding:20px}.onboarding-steps{grid-template-columns:1fr}.onboarding-panel .dashboard-panel-header{display:block}}

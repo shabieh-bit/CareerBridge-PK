@@ -18,6 +18,20 @@ const SESSION_AGE=1000*60*60*24*7;
 const apiLimit=rateLimit({windowMs:15*60*1000,limit:150,standardHeaders:"draft-7",legacyHeaders:false});
 const authLimit=rateLimit({windowMs:15*60*1000,limit:12,standardHeaders:"draft-7",legacyHeaders:false});
 app.use("/api",apiLimit);
+// Reject cross-origin browser mutations across *all* account and record endpoints.
+// Do not depend on front-end visibility: every account change is checked server-side.
+function sameOriginMutation(req,res,next){
+ if(!["POST","PUT","PATCH","DELETE"].includes(req.method))return next();
+ const expected=req.protocol+"://"+req.get("host");
+ const origin=req.get("origin"),referer=req.get("referer");
+ try{
+  if(origin && new URL(origin).origin!==expected)throw Error("origin mismatch");
+  if(referer && new URL(referer).origin!==expected)throw Error("referer mismatch");
+ }catch{return res.status(403).json({error:"Cross-origin changes are not allowed."})}
+ next();
+}
+app.use("/api",sameOriginMutation);
+app.use("/api",(req,res,next)=>{res.set("Cache-Control","no-store");next()});
 const handle=(fn)=>(req,res,next)=>Promise.resolve(fn(req,res,next)).catch(next);
 const valid=(x,min=1,max=150)=>typeof x==="string"&&x.trim().length>=min&&x.trim().length<=max;
 const tokenHash=(s)=>crypto.createHash("sha256").update(s).digest("hex");
@@ -301,8 +315,8 @@ app.post("/api/action-plans/:id/recheck",requireUser,cvOrigin,handle(async(req,r
 }));
 app.get("/api/admin/overview",requireUser,requireAdmin,handle(async(req,res)=>{
  const [counts,users,profiles,matches,saved,applications]=await Promise.all([
- pool.query("SELECT (SELECT count(*) FROM users)::int AS users,(SELECT count(*) FROM profiles)::int AS profiles,(SELECT count(*) FROM matches)::int AS matches,(SELECT count(*) FROM saved_jobs)::int AS saved_jobs,(SELECT count(*) FROM applications)::int AS applications"),
- pool.query("SELECT id,name,email,created_at FROM users ORDER BY id DESC LIMIT 50"),
+ pool.query("SELECT (SELECT count(*) FROM users)::int AS users,(SELECT count(*) FROM profiles)::int AS profiles,(SELECT count(*) FROM users WHERE NOT EXISTS (SELECT 1 FROM profiles WHERE profiles.user_id=users.id))::int AS missing_profiles,(SELECT count(*) FROM cv_files)::int AS cv_uploads,(SELECT count(*) FROM cv_analysis)::int AS analyzed_cvs,(SELECT count(*) FROM matches)::int AS matches,(SELECT count(*) FROM saved_jobs)::int AS saved_jobs,(SELECT count(*) FROM applications)::int AS applications"),
+ pool.query("SELECT u.id,u.name,u.email,u.created_at,CASE WHEN p.user_id IS NULL THEN 'Profile missing' ELSE 'Profile saved' END AS onboarding,CASE WHEN c.user_id IS NULL THEN 'No CV' ELSE 'CV uploaded' END AS cv_status FROM users u LEFT JOIN profiles p ON p.user_id=u.id LEFT JOIN cv_files c ON c.user_id=u.id ORDER BY u.id DESC LIMIT 50"),
  pool.query("SELECT p.user_id,u.name,p.degree,p.semester,p.city,p.interest,p.skills,p.updated_at FROM profiles p JOIN users u ON p.user_id=u.id ORDER BY p.updated_at DESC LIMIT 50"),
  pool.query("SELECT m.id,u.name,m.job,m.match,m.created_at FROM matches m JOIN users u ON m.user_id=u.id ORDER BY m.id DESC LIMIT 50"),
  pool.query("SELECT s.id,u.name,s.job,s.created_at FROM saved_jobs s JOIN users u ON s.user_id=u.id ORDER BY s.id DESC LIMIT 50"),

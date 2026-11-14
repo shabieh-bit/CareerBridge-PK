@@ -34,7 +34,7 @@ CareerBridge PK helps students compare their skills with a job or internship, un
 5. Save a job, track an application manually and revisit /dashboard.html.
 6. Log out and sign back in to prove cloud persistence.
 
-**Important:** This matching tool uses skills entered manually by the student, not an automatically parsed job post. The eligibility percentage is a skill-overlap score, not a formal determination of eligibility. “Apply and track” records your intent in CareerBridge; it does **not** submit to an employer. CVs can optionally be uploaded later as private PDF or DOCX documents (up to 3 MB); no CV analysis is performed.
+**Important:** This matching tool uses skills entered manually by the student, not an automatically parsed job post. The eligibility percentage is a skill-overlap score, not a formal determination of eligibility. “Apply and track” records your intent in CareerBridge; it does **not** submit to an employer. CVs can optionally be uploaded later as private PDF or DOCX documents (up to 3 MB). CV skill extraction is available only when the student explicitly clicks Analyze my CV; results require student review.
 
 ## API
 - POST /api/auth/register, /api/auth/login, /api/auth/logout; GET /api/auth/me
@@ -45,7 +45,7 @@ CareerBridge PK helps students compare their skills with a job or internship, un
 - GET /api/health
 
 ## Security notes
-Passwords are hashed; sessions are stored as token hashes in the database, with 7-day expiry and httpOnly SameSite cookies. Endpoints scope data to the authenticated user. Never commit `.env` or database credentials. Use HTTPS in production. This is an educational MVP; before public scale, add account recovery, email verification, security monitoring, production-grade migrations, and CSRF protection for cookie-authenticated mutations.
+Passwords are hashed; sessions are stored as token hashes in the database, with 7-day expiry and httpOnly SameSite cookies. Endpoints scope data to the authenticated user. Never commit `.env` or database credentials. Use HTTPS in production. This is an educational MVP; before public scale, add account recovery, email verification, security monitoring, production-grade migrations, and stronger CSRF defenses (the current middleware checks cross-origin Origin/Referer on mutations).
 
 ## Team roles and commits
 **Before submission:** Replace this section with the actual members' names, responsibilities and GitHub commit links. Each team member must contribute commits themselves, and each member should speak in the defense. Do not invent contributions.
@@ -70,7 +70,7 @@ Student Profile (`/student-profile.html#cv-section`) allows each signed-in stude
 - `GET /api/cv/download`: authenticated attachment download
 - `DELETE /api/cv`: permanently remove your CV
 
-The backend checks logged-in ownership, accepted file type and size. CV content is **not parsed for matching**. Future production expansion should consider managed object storage, antimalware scanning, backups, and a retention/privacy policy.
+The backend checks logged-in ownership, accepted file type and size. CV content is analyzed only after an explicit student request; extracted skills are heuristic and not a credential verification. Future production expansion should consider managed object storage, antimalware scanning, backups, and a retention/privacy policy.
 
 ## CV-based job discovery (feature branch)
 A second workflow is available at `/career.html` with student-controlled CV text extraction, confirmation before updating profile skills, and source-linked job discovery.
@@ -82,3 +82,12 @@ A second workflow is available at `/career.html` with student-controlled CV text
 - See [CV matching guide](docs/CV_JOB_MATCHING.md) for complete setup, privacy caveats and release requirements.
 
 The live URL remains on the stable main deployment until this feature is tested and approved.
+
+## Onboarding and QA changes (November 2026 code review)
+- Registration now sends new users to Student Profile by default; a valid requested destination is preserved.
+- Dashboard displays a four-step onboarding checklist: profile, skill comparison, saved opportunity, application tracking. CV upload remains optional. A user-triggered invite control shares or copies a public landing-page link (no automated messages).
+- Admin overview counts missing profiles, uploaded CVs and analyzed CVs, and shows onboarding status in the last 50 accounts. **These are account counts, not verified real students.**
+- All browser account-changing API methods now reject a cross-origin `Origin` or `Referer` header; this is additional defense, not a replacement for a full CSRF strategy.
+- Auth page no longer incorrectly says CV upload is unsupported.
+
+These files were reviewed locally. A deploy is needed for any change to affect the live service. Run `npm test` after installing dependencies and use a separate test database for integration tests. Do not set `TEST_DATABASE_URL` to production. End-to-end production checks, student recruitment, and verification of 98–100% readiness remain outstanding.

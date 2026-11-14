@@ -34,6 +34,12 @@
       <div class="container">
         <p class="dashboard-status" id="dashboard-status" role="status" aria-live="polite">Loading your dashboard…</p>
         <div id="dashboard-content" hidden>
+          <section class="onboarding-panel" id="onboarding-panel" aria-labelledby="onboarding-title">
+            <div class="dashboard-panel-header"><div><span class="eyebrow">Getting started</span><h2 id="onboarding-title">Finish setting up your CareerBridge workspace</h2></div><strong id="onboarding-progress">0 of 4 steps</strong></div>
+            <p id="onboarding-guidance" class="dashboard-muted">Your first step is to complete a profile.</p>
+            <ol class="onboarding-steps" id="onboarding-steps"></ol>
+            <a class="btn" id="onboarding-next" href="student-profile.html">Complete my profile</a>
+          </section>
           <div class="dashboard-metrics" aria-label="Your activity overview">
             <article class="metric-card"><span>Profile completion</span><strong id="metric-profile">0%</strong><div class="mini-progress" aria-hidden="true"><span id="metric-profile-fill"></span></div></article>
             <article class="metric-card"><span>Latest skill match</span><strong id="metric-match">—</strong><small>Based on skills entered</small></article>
@@ -60,9 +66,11 @@
             <section class="dashboard-panel"><div class="dashboard-panel-header"><div><span class="eyebrow">Your progress</span><h2>Application tracker</h2></div></div><div id="dashboard-applications" class="dashboard-records"></div></section>
           </div>
           <div class="dashboard-actions">
+            <button class="btn btn-outline" type="button" id="invite-student-btn">Invite a fellow student</button>
             <a class="btn btn-outline" id="admin-dashboard-link" href="admin.html" hidden>Admin dashboard</a>
             <button class="btn btn-outline" type="button" id="logout-btn">Sign out</button>
           </div>
+          <p id="invite-result" class="dashboard-muted" role="status" aria-live="polite"></p>
         </div>
       </div>
     </section>
