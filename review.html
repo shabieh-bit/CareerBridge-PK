@@ -86,7 +86,7 @@
       <a href="/">CareerBridge PK / Home</a><strong id="mode"></strong>
       <h1>Three edits for your next job application</h1>
       <p>
-        For PKR 299, I’ll review one CV for your target role and email three
+        For PKR 49 on new orders, I’ll review one CV for your target role and email three
         specific edits within 24 hours of receiving both payment and your CV.
         One review per account.
       </p>
@@ -105,17 +105,17 @@
             maxlength="100"
             required
             placeholder="Data analyst intern" /></label
-        ><button class="btn">Create order for PKR 299</button>
+        ><button class="btn">Create order for PKR 49</button>
       </form>
       <section hidden id="transfer">
-        <p id="instructions"></p>
+        <p id="instructions"></p><button hidden class="btn" type="button" id="changePrice">I haven’t paid yet. Switch to PKR 49</button>
         <img
           hidden
           id="bankQR"
           alt="Scan with a banking app to pay"
           style="width: 100%; max-width: 340px"
         />
-        <a hidden id="downloadQR" href="/api/review/qr" download="CareerBridge-PKR299.webp">Save the QR for your banking app</a>
+        <a hidden id="downloadQR" href="/api/review/qr" download="CareerBridge-PKR49.webp">Save the QR for your banking app</a>
         <form id="referenceForm">
           <label
             >Bank transaction reference<input
@@ -131,6 +131,6 @@
       <p id="notice" role="alert"></p>
       <button id="reloadReview" class="btn btn-outline">Refresh status</button>
     </main>
-    <script src="review.js?v=2"></script>
+    <script src="review.js?v=49"></script>
   </body>
 </html>

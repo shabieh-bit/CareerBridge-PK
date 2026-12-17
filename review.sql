@@ -12,3 +12,5 @@ ALTER TABLE review_orders ADD COLUMN IF NOT EXISTS verified_by bigint;
 ALTER TABLE review_orders ADD COLUMN IF NOT EXISTS demo boolean NOT NULL DEFAULT false;
 ALTER TABLE review_orders DROP CONSTRAINT IF EXISTS review_orders_user_id_key;
 CREATE UNIQUE INDEX IF NOT EXISTS review_scope ON review_orders(user_id,demo);
+
+ALTER TABLE review_orders ADD COLUMN IF NOT EXISTS amount_pkr INTEGER NOT NULL DEFAULT 299 CHECK (amount_pkr IN (49,299));
