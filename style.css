@@ -1229,3 +1229,4 @@ body { overflow-x: hidden; }
 .onboarding-steps a{color:var(--navy);font-weight:700;text-underline-offset:3px}
 .onboarding-done{opacity:.78}
 @media(max-width:640px){.onboarding-panel{padding:20px}.onboarding-steps{grid-template-columns:1fr}.onboarding-panel .dashboard-panel-header{display:block}}
+#offer[hidden]{display:none!important}#offer{color:var(--navy);text-decoration:underline;font-weight:700}

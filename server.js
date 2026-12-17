@@ -313,6 +313,7 @@ app.post("/api/action-plans/:id/recheck",requireUser,cvOrigin,handle(async(req,r
  const {rows}=await pool.query("INSERT INTO matches(user_id,job,match) VALUES($1,$2::jsonb,$3::jsonb) RETURNING id,job,match,created_at",[req.user.id,JSON.stringify({...plan.job,requirements:plan.required_skills}),JSON.stringify(match)]);
  res.set("Cache-Control","no-store").json({result:rows[0],learning:match.missing.map(learningFor)});
 }));
+require("./reviews")({app,pool,requireUser,requireAdmin,handle});
 app.get("/api/admin/overview",requireUser,requireAdmin,handle(async(req,res)=>{
  const [counts,users,profiles,matches,saved,applications]=await Promise.all([
  pool.query("SELECT (SELECT count(*) FROM users)::int AS users,(SELECT count(*) FROM profiles)::int AS profiles,(SELECT count(*) FROM users WHERE NOT EXISTS (SELECT 1 FROM profiles WHERE profiles.user_id=users.id))::int AS missing_profiles,(SELECT count(*) FROM cv_files)::int AS cv_uploads,(SELECT count(*) FROM cv_analysis)::int AS analyzed_cvs,(SELECT count(*) FROM matches)::int AS matches,(SELECT count(*) FROM saved_jobs)::int AS saved_jobs,(SELECT count(*) FROM applications)::int AS applications"),
@@ -326,7 +327,7 @@ app.get("/api/admin/overview",requireUser,requireAdmin,handle(async(req,res)=>{
  res.json({counts:counts.rows[0],users:users.rows,profiles:profiles.rows,matches:matches.rows,savedJobs:saved.rows,applications:applications.rows,limit:50});
 }));
 app.use("/api",(req,res)=>res.status(404).json({error:"API endpoint not found."}));
-app.use((req,res,next)=>{const basename=path.posix.basename(req.path);if(/\.(?:js|json|sql|ya?ml|md|env|lock)$/i.test(req.path)&&!["app.js","admin.js","dashboard.js","cv.js","career.js","learning.js"].includes(basename))return res.status(404).send("Not found");next()});
+app.use((req,res,next)=>{const basename=path.posix.basename(req.path);if(/\.(?:js|json|sql|ya?ml|md|env|lock)$/i.test(req.path)&&!["app.js","admin.js","dashboard.js","cv.js","career.js","learning.js","review.js"].includes(basename))return res.status(404).send("Not found");next()});
 app.use(express.static(path.join(__dirname),{index:"index.html",extensions:["html"],dotfiles:"deny",setHeaders(res,p){if(p.endsWith(".html"))res.setHeader("Cache-Control","no-store")}}));
 app.use((err,req,res,next)=>{if(err.type==="entity.too.large")return res.status(413).json({error:"File is too large. Maximum 3 MB."});console.error(err);res.status(500).json({error:"Server error. Please try again."})});
 const port=Number(process.env.PORT)||3000;

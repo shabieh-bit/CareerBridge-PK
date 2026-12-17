@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Personal CV review | CareerBridge PK</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        background: #f4f8f6;
+      }
+      main {
+        background: white;
+        border-top: 5px solid var(--green);
+        box-shadow: var(--shadow);
+      }
+      #mode {
+        display: block;
+        font-size: 14px;
+        color: #00603b;
+        margin: 22px 0 10px;
+      }
+      #notice {
+        color: #963110;
+      }
+      #state {
+        color: var(--navy);
+        border-left: 3px solid var(--green);
+        padding: 0 14px;
+      }
+      input {
+        border-radius: 6px;
+        border: 1px solid #82978c;
+        font: inherit;
+      }
+      #bankQR {
+        margin: 0 auto;
+      }
+      button.btn {
+        max-width: 100%;
+        white-space: normal;
+      }
+      #loginReview {
+        font-weight: 700;
+      }
+      #reloadReview {
+        margin: 14px 0;
+      }
+      main {
+        max-width: 640px;
+        margin: 5vh auto;
+        padding: 24px;
+      }
+      h1 {
+        font-size: clamp(30px, 6vw, 46px);
+        line-height: 1.12;
+        color: var(--navy);
+      }
+      p,
+      form,
+      h1 {
+        margin: 22px 0;
+      }
+      input {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        margin: 12px 0;
+      }
+      a {
+        color: var(--navy);
+        text-decoration: underline;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #state {
+        overflow-wrap: anywhere;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="/">CareerBridge PK / Home</a><strong id="mode"></strong>
+      <h1>Three edits for your next job application</h1>
+      <p>
+        For PKR 299, I’ll review one CV for your target role and email three
+        specific edits within 24 hours of receiving both payment and your CV.
+        One review per account.
+      </p>
+      <p>
+        I’ll email your account address for a redacted CV after I verify
+        payment. Leave out your address, ID numbers and private contact details.
+        A review cannot guarantee an interview.
+      </p>
+      <p id="state" role="status">Checking availability…</p>
+      <a id="loginReview" hidden href="auth.html?next=review.html"
+        >Sign in or create your account</a
+      >
+      <form hidden id="newReview">
+        <label
+          >Which role are you applying for?<input
+            name="role"
+            maxlength="100"
+            required
+            placeholder="Data analyst intern" /></label
+        ><button class="btn">Create order for PKR 299</button>
+      </form>
+      <section hidden id="transfer">
+        <p id="instructions"></p>
+        <img
+          hidden
+          id="bankQR"
+          alt="Scan with a banking app to pay"
+          style="width: 100%; max-width: 340px"
+        />
+        <form id="referenceForm">
+          <label
+            >Transaction reference only<input
+              name="reference"
+              required
+              minlength="5"
+              maxlength="64"
+          /></label>
+          <p>Never enter your PIN, OTP, password or card number here.</p>
+          <button class="btn">Submit reference for review</button>
+        </form>
+      </section>
+      <p id="notice" role="alert"></p>
+      <button id="reloadReview" class="btn btn-outline">Refresh status</button>
+    </main>
+    <script src="review.js"></script>
+  </body>
+</html>
