@@ -91,8 +91,7 @@
         One review per account.
       </p>
       <p>
-        I’ll email your account address for a redacted CV after I verify
-        payment. Leave out your address, ID numbers and private contact details.
+        After checking the transfer, I’ll ask for your CV by email at the address you used to sign in. Leave out your address, ID numbers and private contact details.
         A review cannot guarantee an interview.
       </p>
       <p id="state" role="status">Checking availability…</p>
@@ -116,21 +115,22 @@
           alt="Scan with a banking app to pay"
           style="width: 100%; max-width: 340px"
         />
+        <a hidden id="downloadQR" href="/api/review/qr" download="CareerBridge-PKR299.webp">Save the QR for your banking app</a>
         <form id="referenceForm">
           <label
-            >Transaction reference only<input
+            >Bank transaction reference<input
               name="reference"
               required
               minlength="5"
               maxlength="64"
           /></label>
-          <p>Never enter your PIN, OTP, password or card number here.</p>
+          <p>Use 5–64 letters, numbers, hyphens or underscores. Never enter your PIN, OTP, password or card number.</p>
           <button class="btn">Submit reference for review</button>
         </form>
       </section>
       <p id="notice" role="alert"></p>
       <button id="reloadReview" class="btn btn-outline">Refresh status</button>
     </main>
-    <script src="review.js"></script>
+    <script src="review.js?v=2"></script>
   </body>
 </html>

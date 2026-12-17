@@ -4,10 +4,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="CareerBridge PK helps Pakistani students and graduates discover skills, opportunities, and practical career guidance.">
-    <title>CareerBridge PK | Connect. Learn. Grow.</title>
+    <title>CareerBridge PK | Compare job skills and get a CV review</title>
     <link rel="icon" href="careerbridge-logo.png" type="image/png">
     <link rel="stylesheet" href="style.css">
-</head>
+<style>
+.firstrole{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:6%;padding-block:clamp(32px,6vw,94px)}
+.firstrole h1{font-size:clamp(40px,5.3vw,76px);color:var(--navy);line-height:1.04}
+.firstrole h1 span,.overline{color:#027549}.overline{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.explain{max-width:510px;font-size:19px}.start{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.start .btn{background:#006e48}.start #offer{font-weight:800;text-underline-offset:5px}
+.try{background:#eff7f3;padding:clamp(22px,3vw,42px);border-top:5px solid #00784e}
+.try h2,.story h2{font-size:clamp(28px,3vw,40px);margin-bottom:12px}
+.try label{display:flex;align-items:center;gap:14px;padding:11px 0;cursor:pointer;border-top:1px solid #c3dad0;font-weight:700}
+.try input{width:20px;height:20px;margin:0;accent-color:#00794d}
+.try output{display:block;font-size:22px;font-weight:800;margin:18px 0 4px;color:var(--navy)}
+.try progress{display:block;width:100%;height:14px;accent-color:#00794d;margin:0 0 12px}
+.try small{display:block;line-height:1.4}.story{background:var(--navy);color:white;padding:48px 0}
+.story h2{color:white}.story p{max-width:760px}.story a,.story .overline{color:#93f1c2}.story a{text-decoration:underline}
+@media(max-width:880px){.firstrole{grid-template-columns:1fr;gap:32px}.firstrole h1{font-size:clamp(38px,8vw,56px)}}
+</style></head>
 <body>
     <header class="site-header">
         <div class="container nav">
@@ -33,135 +48,47 @@
     </header>
 
     <main>
-        <section class="hero">
-            <div class="container hero-grid">
-                <div class="hero-copy">
-                    <span class="eyebrow">For students and recent graduates in Pakistan</span>
-                    <h1>See which skills you need for <span>your first job.</span></h1>
-                    <p class="lead">
-                        Create your student profile, compare your skills with an internship or job,
-                        and keep track of opportunities and next steps in one place.
-                    </p>
-
-                    <div class="hero-actions">
-                        <a class="btn" href="career.html">Find matching jobs →</a>
-                        <a class="btn btn-outline" href="opportunities.html">Explore career pathways</a>
-                    </div>
-
-                    <a id="offer" hidden href="review.html">Get a personal CV review for PKR 299</a>
-                    <div class="hero-points" aria-label="CareerBridge PK highlights">
-                        <div><strong>01</strong><span>Create your profile</span></div>
-                        <div><strong>02</strong><span>Compare your skills</span></div>
-                        <div><strong>03</strong><span>Save and track</span></div>
-                    </div>
-                </div>
-
-                <div class="hero-panel">
-                    <div class="hero-panel-inner">
-                        <p class="panel-kicker">A straightforward process</p>
-                        <h2>from skills to action.</h2>
-
-                        <div class="step-card">
-                            <span>01</span>
-                            <div>
-                                <strong>Explore</strong>
-                                <p>Enter your degree, interests and existing skills.</p>
-                            </div>
-                        </div>
-
-                        <div class="step-card">
-                            <span>02</span>
-                            <div>
-                                <strong>Prepare</strong>
-                                <p>Compare skills against requirements you enter.</p>
-                            </div>
-                        </div>
-
-                        <div class="step-card">
-                            <span>03</span>
-                            <div>
-                                <strong>Progress</strong>
-                                <p>Save an opportunity and track your next step.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="proof-strip">
-            <div class="container proof-strip-grid">
-                <div><strong>01</strong><span>Secure student accounts</span></div>
-                <div><strong>02</strong><span>Transparent skill comparison</span></div>
-                <div><strong>03</strong><span>Saved progress in your account</span></div>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="container">
-                <div class="section-heading">
-                    <span class="eyebrow">The bridge forward</span>
-                    <h2>Make decisions based on your skills.</h2>
-                    <p>
-                        Our current MVP gives you practical skill-gap feedback and a place to track opportunities. No AI claims or invented job listings.
-                    </p>
-                </div>
-
-                <div class="feature-grid">
-                    <article class="feature-card">
-                        <div class="feature-number">01</div>
-                        <h3>Understand skill gaps</h3>
-                        <p>See which manually entered job requirements match your saved skills and which do not.</p>
-                    </article>
-
-                    <article class="feature-card">
-                        <div class="feature-number">02</div>
-                        <h3>Explore career preparation</h3>
-                        <p>Browse practical preparation pathways while we build out verified job listings.</p>
-                    </article>
-
-                    <article class="feature-card">
-                        <div class="feature-number">03</div>
-                        <h3>Keep your progress together</h3>
-                        <p>Save relevant opportunities and record your application preparation in your dashboard.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="section section-dark">
-            <div class="container split-section">
-                <div>
-                    <span class="eyebrow eyebrow-light">Built for momentum</span>
-                    <h2>Career planning should feel clear, not overwhelming.</h2>
-                </div>
-
-                <div class="quote-card">
-                    <p>
-                        “Start with direction. Build the right skills. Move forward with purpose.”
-                    </p>
-                    <span>CareerBridge PK</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="section section-soft">
-            <div class="container cta">
-                <div>
-                    <span class="eyebrow">Ready to begin?</span>
-                    <h2>Your career journey can start today.</h2>
-                    <p>Build a free student profile and see how your skills compare with a vacancy's requirements.</p>
-                </div>
-                <a class="btn" href="student-profile.html">Build my profile →</a>
-            </div>
-        </section>
+      <section class="container firstrole">
+        <div>
+          <p class="overline">For students and graduates in Pakistan</p>
+          <h1>Which skills do you need for <span>your first job?</span></h1>
+          <p class="explain">Compare your skills with a job listing for free. See what matches, spot the gaps and save the role for later.</p>
+          <div class="start"><a class="btn" href="student-profile.html">Create a free profile</a>
+          <a id="offer" hidden href="review.html">Get a CV review · PKR 299</a></div>
+        </div>
+        <div class="try">
+          <p class="overline">Try a sample vacancy</p>
+          <h2>Data analyst intern</h2>
+          <p>Which of these skills can you demonstrate?</p>
+          <form id="skillsExample">
+            <label><input type="checkbox" checked> Excel</label>
+            <label><input type="checkbox" checked> SQL</label>
+            <label><input type="checkbox"> Power BI</label>
+            <output aria-live="polite" id="score">2 of 3 skills match</output>
+            <progress aria-label="Matching skills" max="3" value="2"></progress>
+          </form>
+          <small>This example stays on your device. The score measures skill overlap, not your chances of getting hired.</small>
+        </div>
+      </section>
+      <section class="story"><div class="container">
+        <p class="overline">From the job listing to your CV</p>
+        <h2>How would you show that you know SQL?</h2>
+        <p>Instead of listing SQL on its own, describe a problem you solved. For example, “I used SQL to compare weekly sales across three stores for a class project.” Use details you can explain in an interview.</p>
+        <a href="eligibility-check.html">Compare a real vacancy →</a>
+      </div></section>
     </main>
-
+    <script>
+    const trial=document.getElementById('skillsExample');
+    function scoreExample(){const count=trial.querySelectorAll('input:checked').length;
+    trial.querySelector('output').textContent=count+' of 3 skills match';
+    trial.querySelector('progress').value=count;}
+    trial.addEventListener('change',scoreExample);scoreExample();
+    </script>
     <footer class="footer">
         <div class="container footer-grid">
             <div class="footer-brand">
                 <img src="careerbridge-logo.png" alt="CareerBridge PK">
-                <p>Connecting ambition with practical opportunity.</p>
+                <p>Job preparation for students in Pakistan.</p>
             </div>
 
             <div class="footer-links">
@@ -176,5 +103,5 @@
     </footer>
 
     <script src="app.js"></script>
-<script defer src="review.js"></script></body>
+<script defer src="review.js?v=2"></script></body>
 </html>

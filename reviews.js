@@ -10,12 +10,20 @@ module.exports = function mountReviews({
   handle,
 }) {
   const fsReview = require("node:fs");
+  // Keep the receiving QR out of the public web root and repository.
+  const encoded = process.env.REVIEW_WEBP_B64 || "";
+  const bytes = Buffer.from(encoded,"base64");
+  const validImage = bytes.length > 100 && bytes.length < 1048576 &&
+    bytes.subarray(0,4).toString()==="RIFF" && bytes.subarray(8,12).toString()==="WEBP" &&
+    bytes.readUInt32LE(4)+8===bytes.length &&
+    crypto.createHash("sha256").update(bytes).digest("hex")===process.env.REVIEW_WEBP_SHA256;
 
   function expiredReview() {
     return Date.now() >= Date.parse("2027-01-18T00:00:00+05:00");
   }
   function reviewEnabled() {
     if (isDemo()) return true;
+    if (encoded) return process.env.REVIEW_MODE==="live" && validImage;
     if (
       process.env.REVIEW_MODE !== "live" ||
       !process.env.REVIEW_QR_FILE ||
@@ -83,8 +91,8 @@ module.exports = function mountReviews({
       );
       if (!rows.length) return res.sendStatus(403);
       res
-        .type("image/webp")
-        .send(await fsReview.promises.readFile(process.env.REVIEW_QR_FILE));
+        .set("Cross-Origin-Resource-Policy","same-origin").type("image/webp")
+        .send(validImage ? bytes : await fsReview.promises.readFile(process.env.REVIEW_QR_FILE));
     }),
   );
   const readReference = (x) =>

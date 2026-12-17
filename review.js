@@ -146,17 +146,19 @@
       " • " +
       (order.status === "pending" && order.submitted_ref
         ? "Reference received. Awaiting verification. Do not pay again."
-        : order.status);
+        : ({pending:"Awaiting your transfer", paid:"Payment verified. Check your email for the CV request.", delivered:"Review delivered. Please check your inbox."})[order.status]);
     if (order.status !== "pending" || order.submitted_ref) return;
     get("transfer").hidden = false;
     get("instructions").textContent = demo
       ? "Enter a fictional reference such as TEST1234. Do not transfer funds."
-      : "This code expires 17 January 2027. If you already paid, skip the transfer. Otherwise scan once with a banking app, check the recipient against the name below the code and PKR 299 before confirming. If anything differs, stop. Enter the transaction reference below. Use 5–64 letters, numbers, hyphens or underscores.";
+      : "Already paid? Skip the transfer and enter your reference below. Otherwise, scan this QR in your banking app. Check the recipient against the name on the image and confirm PKR 299. Stop if either differs. This code expires on 17 January 2027.";
     if (expired)
       get("instructions").textContent =
         "Payment code expired. Only submit a reference if you have already paid.";
     if (!demo && !expired) {
+      get("bankQR").onerror=()=>{get("notice").textContent="Payment code unavailable. Please refresh before paying. If you paid already, submit the reference only."; get("bankQR").hidden=true;};
       get("bankQR").src = "/api/review/qr";
+      get("downloadQR").hidden=false;
       get("bankQR").hidden = false;
     }
     form("referenceForm", "review/reference");
